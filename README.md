@@ -5,6 +5,7 @@
 ![Security](https://shields.io)
 ![Wireshark](https://shields.io)
 
+
 ## Contexte et Objectifs du Projet
 
 En entreprise (interconnexion entre un siège social et une agence distante, ou liaison vers un datacenter externe), les échanges transitent par des réseaux opérateurs ou Internet considérés comme non fiables. 
@@ -103,7 +104,7 @@ Lors du premier `ping` depuis **PC1 (`192.168.1.10`)** vers **PC2 (`192.168.2.20
 * **`show crypto isakmp sa`** : L'état **`QM_IDLE`** (*Quick Mode Idle*) et le statut **`ACTIVE`** attestent que la Phase 1 est établie.
 * **`show crypto ipsec sa`** : Les compteurs `#pkts encaps/encrypt` et `#pkts decaps/decrypt` s'incrémentent dynamiquement à chaque échange ICMP, validant l'encapsulation en mode Tunnel (`SPI: 0x0ce0de79` / `0x3017badf`).
 
-!![Vérification ISAKMP SA](captures/04a-show-crypto-isakmp-sa.png)
+![Vérification ISAKMP SA](captures/04a-show-crypto-isakmp-sa.png)
 ![Vérification IPsec SA](captures/04b-show-crypto-ipsec-sa.png)
 
 
@@ -136,6 +137,7 @@ Une capture effectuée sur le lien opérateur (`R3 <-> R2`) démontre que :
     ├── 01-topologie-eveng.png
     ├── 02-isakmp-policy.png
     ├── 03-ping-pc1-pc2.png
-    ├── 04-crypto-sa-verification.png
+    ├── 04a-show-crypto-isakmp-sa.png
+    ├──04b-show-crypto-ipsec-sa.png
     └── 05-wireshark-esp.png
 ```
