@@ -103,7 +103,9 @@ Lors du premier `ping` depuis **PC1 (`192.168.1.10`)** vers **PC2 (`192.168.2.20
 * **`show crypto isakmp sa`** : L'état **`QM_IDLE`** (*Quick Mode Idle*) et le statut **`ACTIVE`** attestent que la Phase 1 est établie.
 * **`show crypto ipsec sa`** : Les compteurs `#pkts encaps/encrypt` et `#pkts decaps/decrypt` s'incrémentent dynamiquement à chaque échange ICMP, validant l'encapsulation en mode Tunnel (`SPI: 0x0ce0de79` / `0x3017badf`).
 
-![Vérification Crypto SA](captures/04-crypto-sa-verification.png)
+!![Vérification ISAKMP SA](captures/04a-show-crypto-isakmp-sa.png)
+![Vérification IPsec SA](captures/04b-show-crypto-ipsec-sa.png)
+
 
 ### 4. Analyse de trames sous Wireshark (Preuve du chiffrement ESP)
 Une capture effectuée sur le lien opérateur (`R3 <-> R2`) démontre que :
