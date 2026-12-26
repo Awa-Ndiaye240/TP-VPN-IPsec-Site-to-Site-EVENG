@@ -1,0 +1,108 @@
+version 12.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname R2
+!
+boot-start-marker
+boot-end-marker
+!
+!
+no aaa new-model
+memory-size iomem 5
+ip cef
+!
+!
+!
+!
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+archive
+ log config
+  hidekeys
+!
+!
+crypto isakmp policy 10
+ encr aes
+ authentication pre-share
+ group 2
+crypto isakmp key Passer123 address 192.168.3.1
+!
+!
+crypto ipsec transform-set TS-VPN esp-aes esp-sha-hmac
+!
+crypto map CMAP-VPN 10 ipsec-isakmp
+ set peer 192.168.3.1
+ set transform-set TS-VPN
+ match address 100
+!
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/0
+ ip address 192.168.2.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/1
+ ip address 192.168.4.2 255.255.255.252
+ duplex auto
+ speed auto
+ crypto map CMAP-VPN
+!
+ip forward-protocol nd
+ip route 0.0.0.0 0.0.0.0 192.168.4.1
+!
+!
+ip http server
+no ip http secure-server
+!
+access-list 100 permit ip 192.168.2.0 0.0.0.255 192.168.1.0 0.0.0.255
+!
+!
+!
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+line aux 0
+line vty 0 4
+!
+!
+end
