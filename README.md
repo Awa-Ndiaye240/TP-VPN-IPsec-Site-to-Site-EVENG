@@ -1,10 +1,5 @@
 # Déploiement et Validation d'un VPN IPsec Site-à-Site sous EVE-NG
 
-![EVE-NG](https://shields.io)
-![Cisco IOS](https://shields.io)
-![Security](https://shields.io)
-![Wireshark](https://shields.io)
-
 
 ## Contexte et Objectifs du Projet
 
@@ -138,6 +133,6 @@ Une capture effectuée sur le lien opérateur (`R3 <-> R2`) démontre que :
     ├── 02-isakmp-policy.png
     ├── 03-ping-pc1-pc2.png
     ├── 04a-show-crypto-isakmp-sa.png
-    ├──04b-show-crypto-ipsec-sa.png
+    ├── 04b-show-crypto-ipsec-sa.png
     └── 05-wireshark-esp.png
 ```
